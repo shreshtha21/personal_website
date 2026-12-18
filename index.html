@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shreshtha Gupta — CS at IIT Bombay</title>
+<meta name="description" content="Shreshtha Gupta — computer science at IIT Bombay. Theoretical CS, operating systems, algorithms, state estimation, and formal safety for autonomous vehicles.">
+<meta name="theme-color" content="#f3ecdb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+  // runs before first paint: pick the saved (or OS) theme, and flag that JS is on
+  (function () {
+    var r = document.documentElement;
+    r.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'blueprint' : 'paper';
+      r.dataset.theme = t;
+    } catch (e) {}
+    // failsafe: if main.js never runs, don't leave the scroll-reveal content hidden
+    setTimeout(function () { if (!window.__sg) r.classList.remove('js'); }, 4000);
+  })();
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top__in wrap">
+    <a class="mark" href="#top" aria-label="Shreshtha Gupta — back to top">sg<i></i></a>
+    <nav aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#log">log</a>
+      <a href="#projects">projects</a>
+      <a href="#results">results</a>
+      <a href="#toolbox">toolbox</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button id="theme" class="theme" type="button" aria-pressed="false" aria-label="Switch between paper and blueprint colours">blueprint</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ───────────── HERO ───────────── -->
+<section class="hero" id="top">
+  <canvas id="gallery" aria-hidden="true"></canvas>
+
+  <div class="hero__inner wrap">
+    <p class="eyebrow">B.Tech CSE · IIT Bombay · class of 2028</p>
+
+    <h1 class="name">
+      <span class="name__1">Shreshtha</span>
+      <span class="name__2">Gupta<svg class="scribble" viewBox="0 0 300 24" aria-hidden="true"><path pathLength="1" d="M4 15 C 44 5, 92 21, 146 11 S 238 6, 296 13"/></svg></span>
+    </h1>
+
+    <p class="lede">
+      I study computer science, and I like the parts where software has to be
+      <mark class="hl">provably right</mark> or <mark class="hl">physically real</mark>:
+      theory and algorithms, kernels and schedulers, safety guarantees for self-driving cars, filters that
+      make sense of noisy sensors. I also built a quadcopter once.
+    </p>
+
+    <div class="hero__row">
+      <dl class="nownext">
+        <div>
+          <dt>now</dt>
+          <dd>Research intern at NII Tokyo, working on formal safety for autonomous cars.</dd>
+        </div>
+        <div>
+          <dt>next</dt>
+          <dd>Software engineer intern at Goldman Sachs, summer 2027.</dd>
+        </div>
+      </dl>
+
+      <p class="note hand">
+        <span class="if-fine">psst — move your mouse. you're the museum guard.</span>
+        <span class="if-coarse">psst — tap around. you're the museum guard.</span>
+        <small>(the guard is a Kalman filter tracking your very noisy cursor)</small>
+        <svg class="note__arrow" viewBox="0 0 90 60" aria-hidden="true"><path d="M82 52 C 50 56, 18 44, 10 10 M10 10 L4 24 M10 10 L24 18"/></svg>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── ABOUT ───────────── -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__no">§ 01</p>
+      <h2>The short version</h2>
+    </header>
+
+    <div class="cols">
+      <div class="margin">
+        <p class="hand rv">the stuff between<br>the bullet points</p>
+      </div>
+
+      <div class="about">
+        <div class="prose rv">
+          <p>
+            I'm Shreshtha, a CS undergrad at IIT Bombay doing Honors in Computer Science with a
+            Minor in Machine Intelligence &amp; Data Science. I'm happiest where a program has to
+            be correct <em>and</em> has to run: theoretical computer science, algorithms with
+            provable guarantees, operating-system internals, estimation from noisy data, and software that has to stay safe
+            around the real world.
+          </p>
+          <p>
+            Before IIT there were a lot of olympiads — maths and physics — which is
+            probably why I still like a problem with a clean answer. That has stretched to
+            trading-style puzzles too: this year I was a finalist in the Quadeye Signal Sprint
+            Challenge and placed in the top 75 of the NK Securities Research Edge Test.
+          </p>
+          <p>
+            Off the clock I TA an entrepreneurship course for about 200 freshmen, mentor
+            sophomores through the department's academic mentorship programme, and help build
+            and maintain the Mood Indigo website with its tech team.
+          </p>
+        </div>
+
+        <aside class="side rv">
+          <!-- Drop a portrait at assets/me.jpg and it appears here. No file = no frame. -->
+          <figure class="me">
+            <img src="assets/me.jpg" alt="Portrait of Shreshtha Gupta" width="480" height="600" loading="lazy"
+                 onerror="this.parentElement.remove()">
+          </figure>
+
+          <dl class="facts">
+            <div><dt>studying</dt><dd>B.Tech CSE (Honors) + Minor in Machine Intelligence &amp; Data Science</dd></div>
+            <div><dt>into</dt><dd>theoretical computer science · operating systems · algorithms &amp; geometry · state estimation · reinforcement learning · formal safety</dd></div>
+            <div><dt>off-screen</dt><dd>Shotokai karate (brown–black belt), building drones, spelling bees (state rank 13, once)</dd></div>
+            <div><dt>elsewhere</dt><dd><a href="https://github.com/shreshtha21" rel="me noopener">GitHub</a> · <a href="https://www.linkedin.com/in/shreshtha-gupta-201771312/" rel="me noopener">LinkedIn</a></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── WORK LOG ───────────── -->
+<section class="sec" id="log">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__no">§ 02</p>
+      <h2>Work log</h2>
+    </header>
+
+    <ol class="log">
+      <li class="log__item cols rv">
+        <div class="log__when">
+          <span class="stamp stamp--soft">upcoming</span>
+          <time>May – Jun 2027</time>
+        </div>
+        <div class="log__what">
+          <h3>Software Engineer Intern</h3>
+          <p class="org">Goldman Sachs</p>
+        </div>
+      </li>
+
+      <li class="log__item cols rv">
+        <div class="log__when">
+          <span class="stamp">right now</span>
+          <time>Nov – Dec 2026</time>
+        </div>
+        <div class="log__what">
+          <h3>Research Intern (onsite)</h3>
+          <p class="org">National Institute of Informatics, Tokyo <span class="dim">· with Prof. Ichiro Hasuo</span></p>
+          <p>
+            Connecting the Goal-Aware Responsibility-Sensitive Safety (GA-RSS) safeguard to the
+            CARLA driving simulator, so that an autonomous vehicle has to respect formal safety
+            constraints in messy, varied traffic. The safeguard itself is written in Haskell; I'm
+            building the integration end to end and running simulation experiments to see how it
+            holds up.
+          </p>
+          <ul class="tags"><li>Haskell</li><li>CARLA</li><li>formal safety</li><li>autonomous driving</li></ul>
+        </div>
+      </li>
+
+      <li class="log__item cols rv">
+        <div class="log__when"><time>Jun – Jul 2026</time></div>
+        <div class="log__what">
+          <h3>Software Engineer Intern</h3>
+          <p class="org">AlgoUniversity</p>
+          <p>
+            Built a secure video-streaming platform on HLS: a Django + Celery + FFmpeg backend with a
+            React front end, direct-to-S3 multipart uploads of up to 10&nbsp;GB, adaptive bitrate
+            streaming and AES-128 encrypted delivery. For concurrent sessions, Redis sorted sets plus
+            Lua scripts enforce device limits in real time, and write-behind caching keeps
+            playback-progress sync from hammering PostgreSQL.
+          </p>
+          <ul class="tags"><li>Django</li><li>Celery</li><li>FFmpeg</li><li>React</li><li>Redis + Lua</li><li>PostgreSQL</li><li>S3</li></ul>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="sub rv">Closer to campus</h3>
+    <ol class="log log--small">
+      <li class="log__item cols rv">
+        <div class="log__when"><time>Aug 2026 – now</time></div>
+        <div class="log__what">
+          <h4>Teaching Assistant <span class="dim">· Intro to Entrepreneurship &amp; Innovation</span></h4>
+          <p>Supporting about 200 freshmen from every department; I coordinate project logistics and examinations.</p>
+        </div>
+      </li>
+      <li class="log__item cols rv">
+        <div class="log__when"><time>Jun 2026 – now</time></div>
+        <div class="log__what">
+          <h4>Department Academic Mentor <span class="dim">· Student Mentorship Programme</span></h4>
+          <p>One of 39 chosen from 60+ applicants (statement of purpose, peer reviews, interviews). I guide sophomores through the curriculum and the academic and extracurricular decisions around it.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────── PROJECTS ───────────── -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__no">§ 03</p>
+      <h2>Projects</h2>
+    </header>
+
+    <div class="cols">
+      <div class="margin"><p class="hand rv">click a row<br>to open it</p></div>
+
+      <div class="projects rv">
+
+        <details class="proj" open>
+          <summary>
+            <span class="proj__no">01</span>
+            <span class="proj__head">
+              <span class="proj__title">Art-gallery guards &amp; polygon triangulation</span>
+              <span class="proj__teaser">Triangulating polygons with holes from scratch, then working out how many guards a gallery needs.</span>
+            </span>
+            <span class="proj__meta">Design &amp; Analysis of Algorithms<br>Mar – Apr 2026</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>A computational-geometry framework that triangulates polygons with holes, with the geometric primitives and the triangulation algorithms written from scratch — no geometry libraries.</li>
+              <li>Derived the Art Gallery point-guard upper bound by partitioning multiply connected polygons into triangles in <i>O</i>(<i>n</i> log <i>n</i>) time, and wrote a custom visualisation pipeline for the triangulations and guard placements.</li>
+            </ul>
+            <figure class="toy">
+              <canvas id="toy" role="img" aria-label="Animated demo: a random polygon is triangulated, its vertices are three-coloured, and guards are placed on the least-used colour."></canvas>
+              <figcaption>
+                <p class="toy__why">
+                  A toy version of the idea (simple polygons and plain ear clipping — the real project handles holes).
+                  Triangulate, three-colour the vertices, and the rarest colour gives at most ⌊<i>n</i>/3⌋ guards who
+                  between them watch the whole room.
+                </p>
+                <p id="toy-caption" class="toy__cap" aria-live="polite"></p>
+                <div class="toy__ctl">
+                  <label for="toy-n">vertices <output id="toy-n-out" for="toy-n">14</output></label>
+                  <input id="toy-n" type="range" min="6" max="32" value="14">
+                  <button id="toy-new" class="btn" type="button">new gallery</button>
+                </div>
+              </figcaption>
+            </figure>
+            <ul class="tags"><li>computational geometry</li><li>triangulation</li><li>Art Gallery theorem</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">02</span>
+            <span class="proj__head">
+              <span class="proj__title">An xv6 kernel with new tricks, and a Unix shell</span>
+              <span class="proj__teaser">Taught a teaching kernel three new things, then wrote the shell that sits on top.</span>
+            </span>
+            <span class="proj__meta">Operating Systems Lab<br>Jan – Apr 2026</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>Extended xv6 with a weighted round-robin scheduler, demand paging and copy-on-write <code>fork</code> — changes to process scheduling, virtual-memory management and page-fault handling.</li>
+              <li>Built a Unix shell from scratch: foreground and background jobs, signal handling, process groups, serial and parallel execution. Also wrote concurrency primitives (threads, semaphores) and IPC over shared memory, pipes and sockets.</li>
+            </ul>
+            <ul class="tags"><li>C</li><li>xv6</li><li>scheduling</li><li>virtual memory</li><li>IPC</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">03</span>
+            <span class="proj__head">
+              <span class="proj__title">Multi-agent delivery routing</span>
+              <span class="proj__teaser">A fleet-scale travelling-salesman engine for food delivery, tuned to answer in seconds.</span>
+            </span>
+            <span class="proj__meta">DSA Lab<br>Aug – Nov 2025</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>A multi-agent TSP engine that minimises total fleet delivery time, with heuristics for pickup–delivery sequencing, order cancellations and restaurant preparation times.</li>
+              <li>Handles graphs of 10<sup>5</sup> nodes: approximate shortest paths gave a 20× speed-up, and a JSON API with a benchmarking suite absorbs dynamic graph updates and answers queries in 5–15 seconds.</li>
+            </ul>
+            <ul class="tags"><li>graph algorithms</li><li>TSP heuristics</li><li>approximate shortest paths</li><li>JSON API</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">04</span>
+            <span class="proj__head">
+              <span class="proj__title">Kalman filtering for time series</span>
+              <span class="proj__teaser">Statistical tests to find the signal, a Kalman filter to chase it.</span>
+            </span>
+            <span class="proj__meta">Self project<br>Dec 2025 – Jan 2026</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>Time-series analysis with stationarity tests (ADF, KPSS, Hurst exponent), cointegration tests (CADF, Johansen) and regression models, for signal analysis and trend identification.</li>
+              <li>A Kalman filter with explicit predict and update steps, state-uncertainty propagation, and process (<i>F</i>, <i>Q</i>) and measurement (<i>H</i>, <i>R</i>) models, for recursive estimation on noisy real-world series.</li>
+              <li>Later mentored 25+ students through a project on this topic in WiDS, Analytics Club (2025).</li>
+            </ul>
+            <ul class="tags"><li>Kalman filter</li><li>ADF / KPSS</li><li>cointegration</li><li>state estimation</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">05</span>
+            <span class="proj__head">
+              <span class="proj__title">A quadcopter, from scratch</span>
+              <span class="proj__teaser">A drone, a PID loop, and a phone app talking to it over WiFi.</span>
+            </span>
+            <span class="proj__meta">Hardware<br>2025</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>Developed a quadcopter from scratch, with a PID controller, integrated with a mobile app over WiFi.</li>
+            </ul>
+            <ul class="tags"><li>PID control</li><li>embedded</li><li>mobile app</li><li>WiFi</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">06</span>
+            <span class="proj__head">
+              <span class="proj__title">Face aging with conditional GANs</span>
+              <span class="proj__teaser">The same face, older — with the identity intact.</span>
+            </span>
+            <span class="proj__meta">Seasons of Code, WnCC<br>May – Jul 2026</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>A conditional adversarial autoencoder that ages faces while preserving identity across age groups, facial attributes and varying input conditions.</li>
+              <li>A PyTorch, OpenCV and TorchVision pipeline for face preprocessing, GAN training and age-conditioned generation, with an interactive real-time face-aging visualisation.</li>
+            </ul>
+            <ul class="tags"><li>PyTorch</li><li>OpenCV</li><li>conditional GAN</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">07</span>
+            <span class="proj__head">
+              <span class="proj__title">Machine learning, end to end</span>
+              <span class="proj__teaser">Regression to Transformers, plus Eigenfaces in MATLAB.</span>
+            </span>
+            <span class="proj__meta">AI &amp; Machine Learning<br>Jan – Apr 2026</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>Built and evaluated models in PyTorch across several benchmark datasets: regression, classification, ensembles, CNNs, RNNs and Transformers.</li>
+              <li>PCA and eigen-decomposition in MATLAB for Eigenfaces face recognition and MNIST digit analysis, with visualisation and evaluation of the principal components.</li>
+            </ul>
+            <ul class="tags"><li>PyTorch</li><li>MATLAB</li><li>PCA</li><li>Transformers</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">08</span>
+            <span class="proj__head">
+              <span class="proj__title">Flappy Bird, learned</span>
+              <span class="proj__teaser">A tiny game, a tabular agent, and 30,000+ attempts at crashing less.</span>
+            </span>
+            <span class="proj__meta">WiDS, Analytics Club<br>Dec 2025 – Jan 2026</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>Built the Flappy Bird environment from scratch and trained a tabular Q-learning agent over 30,000+ episodes: about 80 average reward, and 2.3× more pipes passed than a random baseline.</li>
+              <li>Designed the Markov state representation and reward shaping; ε-decay cut convergence time by more than 60%.</li>
+            </ul>
+            <ul class="tags"><li>reinforcement learning</li><li>Q-learning</li><li>reward shaping</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">09</span>
+            <span class="proj__head">
+              <span class="proj__title">Sokoban &amp; Sudoku as SAT</span>
+              <span class="proj__teaser">Turning puzzles into logic formulas and letting a solver play.</span>
+            </span>
+            <span class="proj__meta">Logic in Computer Science<br>Aug – Sep 2025</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>A time-bounded Sokoban solver: movement and box-pushing rules encoded as CNF constraints, with satisfying assignments decoded back into move sequences.</li>
+              <li>A Sudoku solver on PySAT: the rules translated into CNF clauses, solutions rebuilt from the satisfying assignment.</li>
+            </ul>
+            <ul class="tags"><li>SAT</li><li>CNF encoding</li><li>PySAT</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">10</span>
+            <span class="proj__head">
+              <span class="proj__title">A cipher in Verilog, and x86 by hand</span>
+              <span class="proj__teaser">Down to the gates: assembly routines and a hardware block cipher.</span>
+            </span>
+            <span class="proj__meta">Digital Logic &amp; Computer Architecture Lab<br>Aug – Oct 2025</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>Tower of Hanoi and the Sieve of Eratosthenes in x86 assembly: recursion, stack and memory management, bit tricks, and syscalls for I/O.</li>
+              <li>An AES-like 64-bit block cipher in Verilog, with a custom S-box substitution, ShiftRows, key scheduling and AddRoundKey.</li>
+            </ul>
+            <ul class="tags"><li>x86 assembly</li><li>Verilog</li><li>block cipher</li></ul>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <span class="proj__no">11</span>
+            <span class="proj__head">
+              <span class="proj__title">A VGG-style CNN on Tiny ImageNet</span>
+              <span class="proj__teaser">From backpropagation to a full convolutional network, built up from the maths.</span>
+            </span>
+            <span class="proj__meta">Summer of Science, Maths &amp; Physics Club<br>May – Jul 2025</span>
+            <span class="proj__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="proj__body">
+            <ul>
+              <li>Studied multilayer perceptrons, backpropagation and gradient descent, then implemented and trained a VGG-style CNN in PyTorch on Tiny ImageNet — data pre-processing, model design, training and evaluation.</li>
+            </ul>
+            <ul class="tags"><li>PyTorch</li><li>CNN</li><li>backpropagation</li></ul>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── RESULTS ───────────── -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__no">§ 04</p>
+      <h2>Results board</h2>
+    </header>
+
+    <div class="cols">
+      <div class="margin"><p class="hand rv">yes, the spelling<br>bee counts</p></div>
+
+      <div>
+        <div class="big rv">
+          <div class="big__item">
+            <p class="big__num">Finalist</p>
+            <p class="big__what">Quadeye Signal Sprint Challenge — a national-level trading and systems competition. <span class="when">2026</span></p>
+          </div>
+          <div class="big__item">
+            <p class="big__num">Top 75</p>
+            <p class="big__what">NK Securities Research Edge Test, among all candidates nationwide. <span class="when">2026</span></p>
+          </div>
+          <div class="big__item">
+            <p class="big__num">AIR 191</p>
+            <p class="big__what">JEE Advanced, out of 0.19 million+. IITK-zone female rank 1.
+              <span class="stamp stamp--tilt">AIR 5 among women</span> <span class="when">2024</span></p>
+          </div>
+          <div class="big__item">
+            <p class="big__num">AIR 162</p>
+            <p class="big__what">JEE Main, out of 1.3 million+: 99.99 percentile overall, 100 in Mathematics. <span class="when">2024</span></p>
+          </div>
+        </div>
+
+        <ol class="results">
+          <li class="rv"><span class="yr">2025</span><span class="res">Rank 5 of 1k+</span><span class="ctx">Srinivasa Ramanujan Mathematics Competition (SRMC)</span></li>
+          <li class="rv"><span class="yr">2025</span><span class="res">Top 10 all-girls teams</span><span class="ctx">MIMAMSA prelims, organised by IISER Pune</span></li>
+          <li class="rv"><span class="yr">2024</span><span class="res">Desai Sethi Scholarship</span><span class="ctx">for exceptional JEE rank and academic performance</span></li>
+          <li class="rv"><span class="yr">2024</span><span class="res">Top 305</span><span class="ctx">qualified for the Indian National Physics Olympiad (INPhO), HBCSE</span></li>
+          <li class="rv"><span class="yr">2024</span><span class="res">Top 1% of 41k+</span><span class="ctx">National Standard Examination in Physics (NSEP), IAPT</span></li>
+          <li class="rv"><span class="yr">2024</span><span class="res">Top 40 teams</span><span class="ctx">CodeWars, Web &amp; Coding Club, IIT Bombay</span></li>
+          <li class="rv"><span class="yr">2023</span><span class="res">Qualified</span><span class="ctx">Indian National Mathematics Olympiad (INMO), HBCSE, via IOQM</span></li>
+          <li class="rv"><span class="yr">2023</span><span class="res">Top 5% of 1 lakh</span><span class="ctx">IOQM, selected for the Regional Mathematics Olympiad (RMO)</span></li>
+          <li class="rv"><span class="yr">2021</span><span class="res">Top 1% in M.P.</span><span class="ctx">NSEJS (IOQJS Part 1); qualified for Part 2, the INJSO equivalent</span></li>
+          <li class="rv"><span class="yr">2018</span><span class="res">State rank 13 (M.P.)</span><span class="ctx">WIZ National Spell Bee</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TOOLBOX ───────────── -->
+<section class="sec" id="toolbox">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__no">§ 05</p>
+      <h2>Periodic table of things I reach for</h2>
+    </header>
+
+    <div class="cols">
+      <div class="margin">
+        <p class="hand rv">some of these symbols are real elements too — spot the dots</p>
+      </div>
+
+      <div class="rv">
+        <ul class="legend" aria-label="Legend">
+          <li><i class="sw sw--lang"></i>languages</li>
+          <li><i class="sw sw--tool"></i>tools</li>
+          <li><i class="sw sw--lib"></i>frameworks &amp; libraries</li>
+          <li><i class="sw sw--real"></i>also a real element</li>
+        </ul>
+        <ul class="pt" id="pt" aria-label="Languages, tools, frameworks and libraries"></ul>
+
+        <details class="courses">
+          <summary>Courses I've taken</summary>
+          <dl>
+            <div><dt>Computer science</dt><dd>Data Structures &amp; Algorithms<sup>†</sup> · Digital Logic Design &amp; Computer Architecture<sup>†</sup> · Logic for Computer Science · Data Analysis &amp; Interpretation · Operating Systems<sup>†</sup> · Design &amp; Analysis of Algorithms · Discrete Structures · Software Systems Lab<sup>†</sup> · Artificial Intelligence &amp; Machine Learning<sup>†</sup> · Abstractions &amp; Paradigms of Programming<sup>†*</sup> · Computer Networks<sup>*</sup> · Automata Theory<sup>*</sup></dd></div>
+            <div><dt>Mathematics</dt><dd>Calculus · Linear Algebra &amp; Differential Equations · Mathematical Structures for Control</dd></div>
+            <div><dt>Everything else</dt><dd>Makerspace · Biology · Entrepreneurship · Management · Chemistry &amp; Physics Lab · Economics · Design</dd></div>
+          </dl>
+          <p class="fine"><sup>†</sup> has a lab &nbsp;·&nbsp; <sup>*</sup> finishing by December 2026</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── BETWEEN THE LINES ───────────── -->
+<section class="sec" id="beyond">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__no">§ 06</p>
+      <h2>Off the transcript</h2>
+    </header>
+
+    <div class="cols">
+      <div class="margin"></div>
+      <ul class="beyond">
+        <li class="rv">
+          <h3>Mood Indigo's website</h3>
+          <p>Part of the technical team that develops and maintains the official Mood Indigo website, <a href="https://moodi.org">moodi.org</a>.</p>
+        </li>
+        <li class="rv">
+          <h3>Mentoring in WiDS</h3>
+          <p>Guided 25+ students through a Kalman-filtering project in Winter in Data Science, Analytics Club (2025).</p>
+        </li>
+        <li class="rv">
+          <h3>Karate, 2015–2019</h3>
+          <p>Shotokai karate with the Indian Shotokai Karate Organisation, Indore — brown to black belt.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CONTACT ───────────── -->
+<section class="sec sec--last" id="contact">
+  <div class="wrap">
+    <header class="sec__head rv">
+      <p class="sec__no">§ 07</p>
+      <h2>Say hello</h2>
+    </header>
+
+    <div class="cols">
+      <div class="margin"></div>
+      <div class="contact rv">
+        <p class="contact__lede">Research, an internship, or a problem that doesn't have a clean answer yet — write to me.</p>
+        <p class="contact__mail">
+          <a id="mail" href="mailto:24b1033@iitb.ac.in">24b1033@iitb.ac.in<svg class="scribble" viewBox="0 0 300 24" aria-hidden="true"><path pathLength="1" d="M4 15 C 44 5, 92 21, 146 11 S 238 6, 296 13"/></svg></a>
+          <button id="copy" class="btn" type="button">copy</button>
+        </p>
+        <ul class="elsewhere" aria-label="Elsewhere on the web">
+          <li><a href="https://github.com/shreshtha21" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/shreshtha-gupta-201771312/" rel="me noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>Written by hand: HTML, CSS and a little vanilla JavaScript. No frameworks, no analytics.</p>
+    <p>Last updated December 2026 · hosted on IIT Bombay's servers</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
